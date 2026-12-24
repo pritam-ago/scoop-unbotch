@@ -49,7 +49,8 @@ jobs:
           $want = (Get-Content $m -Raw | ConvertFrom-Json).version
           iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
           $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
-          scoop bucket add unbotch "$env:GITHUB_WORKSPACE"
+          # Scoop takes a Git URL, not a folder: this checkout, as a file:/// URL
+          scoop bucket add unbotch ("file:///" + ($env:GITHUB_WORKSPACE -replace '\\', '/'))
           scoop install "unbotch/${{ matrix.manifest }}"
           if ($LASTEXITCODE -ne 0) { throw "scoop install failed" }
           $got = (& unbotch -v) -join "`n"
