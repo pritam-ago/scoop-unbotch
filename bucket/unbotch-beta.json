@@ -1,0 +1,40 @@
+{
+    "version": "0.6.0-beta.1",
+    "description": "The test version of unbotch: runs your project; when it fails, works out why, checks the guess on your machine, fixes the setup and runs it again. No LLM inside.",
+    "homepage": "https://pritam-ago.github.io/unbotch/",
+    "license": "MIT",
+    "notes": "This is a beta. For the release, uninstall this and install unbotch/unbotch.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/pritam-ago/unbotch/releases/download/v0.6.0-beta.1/unbotch-v0.6.0-beta.1-windows-amd64.zip",
+            "hash": "9be4d47de153c1095ce88d26b1c5e6791546e3ab4d5c78451f52f25bcd4323a7",
+            "extract_dir": "unbotch-v0.6.0-beta.1-windows-amd64"
+        },
+        "arm64": {
+            "url": "https://github.com/pritam-ago/unbotch/releases/download/v0.6.0-beta.1/unbotch-v0.6.0-beta.1-windows-arm64.zip",
+            "hash": "2b39b4a17ba4397b825e1a8ee1148e182ba3c33a057c06ef6fafc3340069e149",
+            "extract_dir": "unbotch-v0.6.0-beta.1-windows-arm64"
+        }
+    },
+    "bin": "unbotch.exe",
+    "checkver": {
+        "url": "https://api.github.com/repos/pritam-ago/unbotch/releases",
+        "jsonpath": "$[0].tag_name",
+        "regex": "v([\\d.]+(?:-[\\w.]+)?)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/pritam-ago/unbotch/releases/download/v$version/unbotch-v$version-windows-amd64.zip",
+                "extract_dir": "unbotch-v$version-windows-amd64"
+            },
+            "arm64": {
+                "url": "https://github.com/pritam-ago/unbotch/releases/download/v$version/unbotch-v$version-windows-arm64.zip",
+                "extract_dir": "unbotch-v$version-windows-arm64"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/pritam-ago/unbotch/releases/download/v$version/SHA256SUMS"
+        }
+    }
+}
