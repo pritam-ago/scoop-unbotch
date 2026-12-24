@@ -1,0 +1,58 @@
+name: test
+# Each manifest must pass Scoop's own schema, and install for real with Scoop on Windows:
+# the download, its checksum, the shim, and `unbotch -v` giving the manifest's version.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Scoop's manifest schema
+        run: curl -fsSL https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json -o "$RUNNER_TEMP/schema.json"
+      - run: pip install jsonschema
+      - name: Every manifest is valid
+        run: |
+          python3 - "$RUNNER_TEMP/schema.json" bucket/*.json <<'PY'
+          import json, sys
+          from jsonschema import Draft7Validator
+          schema = json.load(open(sys.argv[1], encoding="utf-8"))
+          bad = 0
+          for f in sys.argv[2:]:
+              errs = list(Draft7Validator(schema).iter_errors(json.load(open(f, encoding="utf-8"))))
+              for e in errs:
+                  print(f"{f}: {'/'.join(map(str, e.path))}: {e.message}")
+              print(f"{f}: {'ok' if not errs else str(len(errs)) + ' errors'}")
+              bad += len(errs)
+          sys.exit(1 if bad else 0)
+          PY
+  install:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        manifest: [unbotch, unbotch-beta]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Install Scoop, add this bucket, install, run
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $m = "bucket/${{ matrix.manifest }}.json"
+          if (-not (Test-Path $m)) { Write-Host "no $m yet"; exit 0 }
+          $want = (Get-Content $m -Raw | ConvertFrom-Json).version
+          iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
+          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
+          scoop bucket add unbotch "$env:GITHUB_WORKSPACE"
+          scoop install "unbotch/${{ matrix.manifest }}"
+          if ($LASTEXITCODE -ne 0) { throw "scoop install failed" }
+          $got = (& unbotch -v) -join "`n"
+          Write-Host "unbotch -v: $got"
+          if ($got -notmatch [regex]::Escape("unbotch $want")) { throw "want unbotch $want" }
+          scoop uninstall "${{ matrix.manifest }}"
