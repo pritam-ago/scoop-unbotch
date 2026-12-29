@@ -49,6 +49,8 @@ jobs:
           $want = (Get-Content $m -Raw | ConvertFrom-Json).version
           iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
           $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
+          # A pull request is checked out without a branch, and Scoop can't update such a bucket
+          git switch -C ci
           # Scoop takes a Git URL, not a folder: this checkout, as a file:/// URL
           scoop bucket add unbotch ("file:///" + ($env:GITHUB_WORKSPACE -replace '\\', '/'))
           scoop install "unbotch/${{ matrix.manifest }}"
