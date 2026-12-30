@@ -1,18 +1,18 @@
 {
-    "version": "0.8.0",
+    "version": "0.9.0",
     "description": "Runs your project; when it fails, works out why, checks the guess on your machine, fixes the setup and runs it again. No LLM inside.",
     "homepage": "https://pritam-ago.github.io/unbotch/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/pritam-ago/unbotch/releases/download/v0.8.0/unbotch-v0.8.0-windows-amd64.zip",
-            "hash": "824abd70c8434aa352edfb9344f91fa049944d87c7c6cfb27f46bad778ad9ff4",
-            "extract_dir": "unbotch-v0.8.0-windows-amd64"
+            "url": "https://github.com/pritam-ago/unbotch/releases/download/v0.9.0/unbotch-v0.9.0-windows-amd64.zip",
+            "hash": "a52cacc681832ae6591bbd7b5d7bceff528650f63680c16bd8d2a21b7c0eaf03",
+            "extract_dir": "unbotch-v0.9.0-windows-amd64"
         },
         "arm64": {
-            "url": "https://github.com/pritam-ago/unbotch/releases/download/v0.8.0/unbotch-v0.8.0-windows-arm64.zip",
-            "hash": "3c6ede6c65d822fbf724698efe6c4d19f63ee7c71059cc3f16c9d5bafed077fa",
-            "extract_dir": "unbotch-v0.8.0-windows-arm64"
+            "url": "https://github.com/pritam-ago/unbotch/releases/download/v0.9.0/unbotch-v0.9.0-windows-arm64.zip",
+            "hash": "8ce2336d8c1fda01fa47d73e4d4fd479c0c4d4948ce68d1fb521cd6c23ba1dc5",
+            "extract_dir": "unbotch-v0.9.0-windows-arm64"
         }
     },
     "bin": "unbotch.exe",
